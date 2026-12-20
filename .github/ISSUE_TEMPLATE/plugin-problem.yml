@@ -1,0 +1,16 @@
+name: Problem with a listed plugin
+description: A listed plugin does not install, fails the hash check, or misbehaves
+labels: [plugin-problem]
+body:
+  - type: input
+    id: plugin
+    attributes: {label: Plugin id and version}
+    validations: {required: true}
+  - type: input
+    id: app
+    attributes: {label: NullWave version and system, placeholder: "0.7.0, Windows 11"}
+    validations: {required: true}
+  - type: textarea
+    id: what
+    attributes: {label: What happened, description: "Steps, what you expected, and the message shown"}
+    validations: {required: true}

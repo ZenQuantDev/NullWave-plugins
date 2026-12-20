@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: NullWave app issues and ideas
+    url: https://github.com/ZenQuantDev/NullWave/issues
+    about: Bugs in the app itself belong in the NullWave repository.
+  - name: Report a security problem
+    url: https://github.com/ZenQuantDev/NullWave-plugins/security/advisories/new
+    about: Private report for a listed plugin or the signing flow.
