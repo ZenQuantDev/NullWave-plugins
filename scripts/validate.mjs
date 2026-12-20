@@ -3,7 +3,8 @@
 import { readFileSync, existsSync, statSync } from 'node:fs';
 
 const file = process.argv[2] ?? 'plugins.json';
-const KINDS = ['Download', 'Metadata', 'Search', 'PlaylistImport', 'Radio', 'Mood', 'Weather', 'Scrobble', 'Lyrics', 'Discovery'];
+// NullWave installs only radio plugins from the store for now (PluginStore.RequireRadioOnly); keep in step with the app.
+const KINDS = ['Radio'];
 const fail = (m) => { console.error(`ERROR: ${m}`); process.exit(1); };
 
 let doc;
@@ -16,7 +17,7 @@ doc.plugins.forEach((p, i) => {
   const at = `entry ${i}`;
   for (const k of ['id', 'name', 'author', 'version', 'description'])
     if (typeof p[k] !== 'string' || !p[k]) fail(`${at}: missing ${k}`);
-  if (!/^[a-z0-9][a-z0-9-]*$/.test(p.id)) fail(`${at}: bad id`);
+  if (!/^[a-z0-9][a-z0-9._-]{0,63}$/.test(p.id) || p.id.endsWith('.')) fail(`${at}: bad id`);
   if (!/^\d+\.\d+\.\d+([-+][0-9A-Za-z.-]+)?$/.test(p.version)) fail(`${at}: version must be SemVer`);
   const key = `${p.id}@${p.version}`;
   if (seen.has(key)) fail(`duplicate ${key}`);

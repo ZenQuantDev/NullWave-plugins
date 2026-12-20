@@ -17,3 +17,26 @@ jobs:
           git -c protocol.version=2 fetch --depth=1 origin "${GITHUB_SHA}"
           git checkout --detach FETCH_HEAD
       - run: node scripts/validate.mjs plugins.json
+  verify:
+    # C# checker from the NullWave repository (shares the signature code with the app). Not a required check yet.
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch this repository
+        run: |
+          git init --object-format=sha256 .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git -c protocol.version=2 fetch --depth=1 origin "${GITHUB_SHA}"
+          git checkout --detach FETCH_HEAD
+      - uses: actions/checkout@v4
+        with:
+          repository: ZenQuantDev/NullWave
+          ref: dev/v0.7.0
+          path: nullwave
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: nullwave/global.json
+      - name: Verify plugins.json
+        run: |
+          flag=--allow-pending
+          [ "${GITHUB_EVENT_NAME}" = "push" ] && flag=--download
+          dotnet run --project nullwave/tools/NullWave.StoreSign -- verify-index plugins.json $flag
