@@ -38,5 +38,6 @@ jobs:
       - name: Verify plugins.json
         run: |
           flag=--allow-pending
-          [ "${GITHUB_EVENT_NAME}" = "push" ] && flag=--download
+          # Strict (signature required, packages downloaded) once the maintainer has signed a list.
+          if [ "${GITHUB_EVENT_NAME}" = "push" ] && [ -f plugins.json.sig ]; then flag=--download; fi
           dotnet run --project nullwave/tools/NullWave.StoreSign -- verify-index plugins.json $flag
