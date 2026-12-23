@@ -11,6 +11,8 @@ let doc;
 try { doc = JSON.parse(readFileSync(file, 'utf8')); } catch (e) { fail(`not valid JSON: ${e.message}`); }
 if (doc.formatVersion !== 1) fail('formatVersion must be 1');
 if (!Array.isArray(doc.plugins)) fail('plugins must be an array');
+// Rises with every signed list; without it NullWave cannot refuse an old list that is served again.
+if ('serial' in doc ? !Number.isSafeInteger(doc.serial) || doc.serial < 1 : existsSync(`${file}.sig`)) fail('serial must be a whole number, 1 or higher');
 
 const seen = new Set();
 doc.plugins.forEach((p, i) => {
@@ -23,6 +25,7 @@ doc.plugins.forEach((p, i) => {
   if (seen.has(key)) fail(`duplicate ${key}`);
   seen.add(key);
   if (!Array.isArray(p.kinds) || !p.kinds.length || !p.kinds.every((k) => KINDS.includes(k))) fail(`${at}: bad kinds`);
+  if (!Array.isArray(p.allowedDomains) || !p.allowedDomains.every((d) => typeof d === 'string' && d.trim())) fail(`${at}: allowedDomains must be a list of websites`);
   const pending = !p.signature || p.signature === 'TBD';
   if (!pending) {
     if (!/^[0-9a-f]{64}$/.test(p.sha256 ?? '')) fail(`${at}: sha256 must be 64 lowercase hex`);

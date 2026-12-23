@@ -21,7 +21,7 @@ Plugin packages (`.zip`) are published as **GitHub Release assets** of this repo
 3. The maintainer reviews the source at the pinned commit, builds the package, signs it and the list with the private key (kept offline on the maintainer's PC), and merges.
 4. NullWave downloads `plugins.json`, checks `plugins.json.sig`, then checks each package's SHA-256 and signature before it shows the permission prompt. A plugin never runs before you approve it.
 
-The website (GitHub Pages) reads the same `plugins.json`, so the app and the site never disagree.
+The website (GitHub Pages) shows the same `plugins.json`, as it was when the site was last built.
 
 ## Rules for this repository
 
