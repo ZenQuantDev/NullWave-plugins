@@ -1,4 +1,44 @@
 {
   "formatVersion": 1,
-  "plugins": []
+  "serial": 1,
+  "plugins": [
+    {
+      "id": "somafm",
+      "name": "SomaFM",
+      "author": "ZenQuant",
+      "version": "1.0.0",
+      "description": "Listener-supported, commercial-free internet radio from San Francisco. Reads the public SomaFM channel list; no key needed.",
+      "kinds": [
+        "Radio"
+      ],
+      "downloadUrl": "https://github.com/ZenQuantDev/NullWave-plugins/releases/download/somafm-1.0.0/somafm-1.0.0.zip",
+      "allowedDomains": ["somafm.com"],
+      "sha256": "106dbffe36fc7031f52d6472e05f13a158885f72e1973a1ea188c0d5b24fa43d",
+      "signature": "gbKir1tBzWz/jMqWGLpYkFjki+Exl3wkYoyUIrViyU6dSKto3wLKbV+esmYa2hq1A6uZWASp0rQkMfVMPdMoBQ==",
+      "apiVersion": "1.2",
+      "minHostVersion": "0.6.6",
+      "license": "MIT",
+      "repoUrl": "https://github.com/ZenQuantDev/NullWave",
+      "sourceCommit": "966f839e199106248d49b01921ad832ed0aaa865"
+    },
+    {
+      "id": "lautfm",
+      "name": "laut.fm",
+      "author": "ZenQuant",
+      "version": "1.0.0",
+      "description": "Thousands of user-made stations from laut.fm (mostly German). Uses the public laut.fm API; no key needed.",
+      "kinds": [
+        "Radio"
+      ],
+      "downloadUrl": "https://github.com/ZenQuantDev/NullWave-plugins/releases/download/lautfm-1.0.0/lautfm-1.0.0.zip",
+      "allowedDomains": ["api.laut.fm"],
+      "sha256": "a97b470c148abd5e1965aa5f05f258acc7d4d0e14ec4bc0d72d43a8e919ceb16",
+      "signature": "muX1utMNCSBqSTGed86W2/0/e1Kd07035L8MsUFNBlAck3klrZJwn6LwC7zFLaCF6g+MfDlu5UPI1sd1rlxxAg==",
+      "apiVersion": "1.2",
+      "minHostVersion": "0.6.6",
+      "license": "MIT",
+      "repoUrl": "https://github.com/ZenQuantDev/NullWave",
+      "sourceCommit": "966f839e199106248d49b01921ad832ed0aaa865"
+    }
+  ]
 }
