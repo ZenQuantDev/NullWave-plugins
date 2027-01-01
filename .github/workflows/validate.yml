@@ -27,7 +27,7 @@ jobs:
           git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
           git -c protocol.version=2 fetch --depth=1 origin "${GITHUB_SHA}"
           git checkout --detach FETCH_HEAD
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: ZenQuantDev/NullWave
           ref: dev/v0.7.0
